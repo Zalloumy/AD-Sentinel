@@ -1,0 +1,20 @@
+/* Print-friendly report pages. */
+body { margin: 0; background: #eef1f3; color: #17232e; font: 14px/1.5 "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, "Helvetica Neue", Arial, sans-serif; }
+.sheet { max-width: 860px; margin: 24px auto 96px; background: #fff; padding: 48px 56px; border: 1px solid #e3e7ea; border-radius: 4px; }
+.datalabel { font-size: 12px; font-weight: 600; color: #7d5a00; background: #fbf2d6; display: inline-block; padding: 3px 9px; border-radius: 4px; margin: 0 0 20px; }
+h1 { font-size: 24px; line-height: 1.25; letter-spacing: -.015em; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 28px 0 8px; color: #0b6a72; border-bottom: 1px solid #e3e7ea; padding-bottom: 5px; }
+h3 { font-size: 14px; margin: 16px 0 4px; } .lead { color: #65727e; margin: 0 0 18px; }
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 5px 20px; margin: 0 0 14px; } dl.facts dt { color: #65727e; } dl.facts dd { margin: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; } th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #e3e7ea; vertical-align: top; }
+th { color: #65727e; font-weight: 600; font-size: 12px; } small { color: #65727e; }
+.state { font-weight: 600; white-space: nowrap; } .state.verified { color: #17794a; } .state.conflict, .state.not_verified { color: #b3261e; }
+.state.unverified, .state.missing, .state.unknown { color: #7d5a00; }
+.alerts { list-style: none; padding: 0; margin: 0; } .alerts li { padding: 7px 12px; margin-bottom: 6px; border-radius: 4px; background: #f6f7f9; }
+.alerts li.critical { background: #fdecea; }
+.ref { font-size: 11px; font-weight: 600; color: #44525e; border: 1px solid #c8d0d6; border-radius: 4px; padding: 0 5px; }
+.fine { font-size: 12px; color: #65727e; margin-top: 20px; }
+.printbar { position: fixed; bottom: 0; left: 0; right: 0; background: #17232e; padding: 12px; text-align: center; }
+.printbar button { font: inherit; padding: 7px 16px; border-radius: 6px; border: 0; background: #5ec9d0; color: #06262a; font-weight: 600; cursor: pointer; }
+.embed body { background: #fff; } .embed .sheet { margin: 0 auto; border: 0; padding: 32px 40px; } .embed .printbar { display: none; }
+@media print { body { background: #fff; } .sheet { border: 0; margin: 0; padding: 0; max-width: none; } .printbar { display: none; } tr, li { break-inside: avoid; } h2 { break-after: avoid; } }

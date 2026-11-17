@@ -1,0 +1,319 @@
+{
+  "IAM-01": {
+    "title": "Dormant Account Exceeds 90-Day Inactivity Threshold",
+    "category": "Account Lifecycle",
+    "severity": "Medium",
+    "stride": [
+      "Spoofing",
+      "Elevation of Privilege"
+    ],
+    "cia": [
+      "Confidentiality",
+      "Integrity"
+    ],
+    "likelihood": 3,
+    "impact": 3,
+    "hipaa": "45 CFR § 164.308(a)(4)(ii)(C) - Access Establishment and Modification; 45 CFR § 164.308(a)(1)(ii)(D) - Information System Activity Review",
+    "pcidss": "Req 8.2.6 - Inactive user accounts removed or disabled within 90 days",
+    "recommendation": "Validate employment status with department manager. If unapproved, disable account (Disable-ADAccount) and move to quarantine OU."
+  },
+  "IAM-02": {
+    "title": "Stale Account Exceeds 180-Day Termination Control Threshold",
+    "category": "Account Lifecycle",
+    "severity": "High",
+    "stride": [
+      "Spoofing",
+      "Repudiation",
+      "Information Disclosure"
+    ],
+    "cia": [
+      "Confidentiality",
+      "Integrity"
+    ],
+    "likelihood": 4,
+    "impact": 4,
+    "hipaa": "45 CFR § 164.308(a)(3)(ii)(C) - Termination Procedures; 45 CFR § 164.308(a)(4)(ii)(C) - Access Establishment and Modification",
+    "pcidss": "Req 8.2.6 - Inactive user accounts removed or disabled within 90 days; Req 8.2.5 - Access for terminated users immediately revoked",
+    "recommendation": "Disable account immediately, revoke group memberships, and reconcile with HR termination records."
+  },
+  "IAM-03": {
+    "title": "Provisioned Account Never Used Beyond Onboarding Window",
+    "category": "Account Lifecycle",
+    "severity": "Medium",
+    "stride": [
+      "Spoofing"
+    ],
+    "cia": [
+      "Confidentiality"
+    ],
+    "likelihood": 3,
+    "impact": 3,
+    "hipaa": "45 CFR § 164.308(a)(4)(ii)(B) - Access Authorization; 45 CFR § 164.308(a)(4)(ii)(C) - Access Establishment and Modification",
+    "pcidss": "Req 8.2.6 - Inactive user accounts removed or disabled within 90 days; Req 8.2.4 - User ID lifecycle changes authorized",
+    "recommendation": "Verify originating onboarding ticket. Disable unclaimed account until workforce member starts."
+  },
+  "IAM-04": {
+    "title": "Enabled Account for Workforce Member Marked Separated by HR",
+    "category": "Account Lifecycle",
+    "severity": "High",
+    "stride": [
+      "Spoofing",
+      "Information Disclosure",
+      "Repudiation"
+    ],
+    "cia": [
+      "Confidentiality",
+      "Integrity"
+    ],
+    "likelihood": 4,
+    "impact": 4,
+    "hipaa": "45 CFR § 164.308(a)(3)(ii)(C) - Termination Procedures",
+    "pcidss": "Req 8.2.5 - Access for terminated users immediately revoked",
+    "recommendation": "Confirm the separation date with HR, then disable the account through the approved offboarding change process and review account activity since the separation date."
+  },
+  "PRV-01": {
+    "title": "Unauthorized Privileged Group Membership",
+    "category": "Privileged Access",
+    "severity": "Critical",
+    "stride": [
+      "Elevation of Privilege",
+      "Tampering",
+      "Repudiation",
+      "Information Disclosure"
+    ],
+    "cia": [
+      "Confidentiality",
+      "Integrity",
+      "Availability"
+    ],
+    "likelihood": 4,
+    "impact": 5,
+    "hipaa": "45 CFR § 164.308(a)(4)(i) - Information Access Management; 45 CFR § 164.308(a)(4)(ii)(B) - Access Authorization; 45 CFR § 164.312(a)(1) - Access Control",
+    "pcidss": "Req 7.2.1 - Access control model defined; Req 7.2.2 - Least privilege by job function; Req 7.2.4 - User accounts and privileges reviewed",
+    "recommendation": "Remove principal from the immediate granting group. Issue separate dedicated Tier-0 admin account if administrative duties are justified."
+  },
+  "PWD-01": {
+    "title": "Password Never Expires Flag Set on Interactive Account",
+    "category": "Authentication Controls",
+    "severity": "Medium",
+    "stride": [
+      "Spoofing",
+      "Information Disclosure"
+    ],
+    "cia": [
+      "Confidentiality"
+    ],
+    "likelihood": 3,
+    "impact": 3,
+    "hipaa": "45 CFR § 164.308(a)(5)(ii)(D) - Password Management",
+    "pcidss": "Req 8.3.9 - Passwords changed at least every 90 days when used as the sole factor",
+    "recommendation": "Clear PasswordNeverExpires flag (Set-ADUser -PasswordNeverExpires $false) for human users; enforce scheduled rotation or gMSA for service accounts."
+  },
+  "PWD-02": {
+    "title": "Password Not Required Flag Set (PASSWD_NOTREQD)",
+    "category": "Authentication Controls",
+    "severity": "High",
+    "stride": [
+      "Spoofing",
+      "Repudiation",
+      "Elevation of Privilege"
+    ],
+    "cia": [
+      "Confidentiality",
+      "Integrity"
+    ],
+    "likelihood": 4,
+    "impact": 4,
+    "hipaa": "45 CFR § 164.312(d) - Person or Entity Authentication; 45 CFR § 164.308(a)(5)(ii)(D) - Password Management",
+    "pcidss": "Req 8.3.1 - All user access authenticated with at least one factor",
+    "recommendation": "Clear PasswordNotRequired flag (Set-ADUser -PasswordNotRequired $false) and verify strong password or badge-tap SSO for kiosks."
+  },
+  "PWD-03": {
+    "title": "Account Lockout Policy Insufficient",
+    "category": "Authentication Controls",
+    "severity": "High",
+    "stride": [
+      "Spoofing"
+    ],
+    "cia": [
+      "Confidentiality"
+    ],
+    "likelihood": 4,
+    "impact": 3,
+    "hipaa": "45 CFR § 164.308(a)(5)(ii)(C) - Log-in Monitoring; 45 CFR § 164.312(d) - Person or Entity Authentication",
+    "pcidss": "Req 8.3.4 - Lockout after no more than 10 invalid attempts for at least 30 minutes",
+    "recommendation": "Configure Default Domain Policy LockoutThreshold <= 10 and LockoutDuration >= 30 minutes."
+  },
+  "PWD-04": {
+    "title": "Minimum Password Length Below 12 Characters",
+    "category": "Authentication Controls",
+    "severity": "Medium",
+    "stride": [
+      "Spoofing"
+    ],
+    "cia": [
+      "Confidentiality"
+    ],
+    "likelihood": 3,
+    "impact": 3,
+    "hipaa": "45 CFR § 164.308(a)(5)(ii)(D) - Password Management",
+    "pcidss": "Req 8.3.6 - Minimum password length of 12 characters",
+    "recommendation": "Increase MinPasswordLength to at least 12 characters (14+ recommended) in Default Domain Policy or FGPP."
+  },
+  "PWD-05": {
+    "title": "Password Complexity Disabled",
+    "category": "Authentication Controls",
+    "severity": "High",
+    "stride": [
+      "Spoofing"
+    ],
+    "cia": [
+      "Confidentiality"
+    ],
+    "likelihood": 4,
+    "impact": 3,
+    "hipaa": "45 CFR § 164.308(a)(5)(ii)(D) - Password Management",
+    "pcidss": "Req 8.3.6 - Passwords contain both numeric and alphabetic characters",
+    "recommendation": "Enable ComplexityEnabled in the domain password policy."
+  },
+  "PWD-06": {
+    "title": "Reversible Password Encryption Enabled",
+    "category": "Authentication Controls",
+    "severity": "Critical",
+    "stride": [
+      "Information Disclosure",
+      "Spoofing",
+      "Elevation of Privilege"
+    ],
+    "cia": [
+      "Confidentiality",
+      "Integrity"
+    ],
+    "likelihood": 4,
+    "impact": 5,
+    "hipaa": "45 CFR § 164.312(a)(2)(iv) - Encryption and Decryption; 45 CFR § 164.308(a)(5)(ii)(D) - Password Management",
+    "pcidss": "Req 8.3.2 - Strong cryptography renders authentication factors unreadable in storage",
+    "recommendation": "Disable reversible encryption at policy and user levels and rotate affected passwords immediately."
+  },
+  "PWD-07": {
+    "title": "Password History Below Four Generations",
+    "category": "Authentication Controls",
+    "severity": "Medium",
+    "stride": [
+      "Spoofing"
+    ],
+    "cia": [
+      "Confidentiality"
+    ],
+    "likelihood": 2,
+    "impact": 3,
+    "hipaa": "45 CFR § 164.308(a)(5)(ii)(D) - Password Management",
+    "pcidss": "Req 8.3.7 - New passwords may not match any of the last four",
+    "recommendation": "Set PasswordHistoryCount to at least 4 (24 recommended)."
+  },
+  "PWD-08": {
+    "title": "Maximum Password Age Exceeds 90 Days Without MFA/FGPP",
+    "category": "Authentication Controls",
+    "severity": "Medium",
+    "stride": [
+      "Spoofing"
+    ],
+    "cia": [
+      "Confidentiality"
+    ],
+    "likelihood": 2,
+    "impact": 3,
+    "hipaa": "45 CFR § 164.308(a)(5)(ii)(D) - Password Management",
+    "pcidss": "Req 8.3.9 - Passwords changed at least every 90 days when used as the sole factor",
+    "recommendation": "Set MaxPasswordAge <= 90 days or document MFA / Fine-Grained Password Policy compensating controls."
+  },
+  "KERB-01": {
+    "title": "Kerberoastable Service Principal on User Account",
+    "category": "Kerberos Attack Surface",
+    "severity": "High",
+    "stride": [
+      "Information Disclosure",
+      "Spoofing",
+      "Elevation of Privilege"
+    ],
+    "cia": [
+      "Confidentiality",
+      "Integrity",
+      "Availability"
+    ],
+    "likelihood": 3,
+    "impact": 4,
+    "hipaa": "45 CFR § 164.312(a)(1) - Access Control; 45 CFR § 164.312(d) - Person or Entity Authentication; 45 CFR § 164.308(a)(5)(ii)(D) - Password Management",
+    "pcidss": "Req 8.6.3 - Application and system account passwords protected against misuse; Req 8.3.2 - Strong cryptography; Req 7.2.5 - Least privilege",
+    "recommendation": "Do NOT blindly delete production SPNs. First enforce AES-only Kerberos encryption (msDS-SupportedEncryptionTypes = 0x18), rotate to a 25+ char password, and plan migration to a Group Managed Service Account (gMSA)."
+  },
+  "KERB-02": {
+    "title": "Kerberos Pre-Authentication Disabled (AS-REP Roastable)",
+    "category": "Kerberos Attack Surface",
+    "severity": "High",
+    "stride": [
+      "Information Disclosure",
+      "Spoofing"
+    ],
+    "cia": [
+      "Confidentiality",
+      "Integrity"
+    ],
+    "likelihood": 4,
+    "impact": 4,
+    "hipaa": "45 CFR § 164.312(d) - Person or Entity Authentication; 45 CFR § 164.308(a)(5)(ii)(D) - Password Management",
+    "pcidss": "Req 8.3.1 - All user access authenticated; Req 8.3.2 - Strong cryptography for authentication factors",
+    "recommendation": "Enable Kerberos pre-authentication (Set-ADAccountControl -DoesNotRequirePreAuth $false) and rotate the account password."
+  },
+  "TRN-01": {
+    "title": "Annual Security Awareness Training Overdue",
+    "category": "Workforce Training Compliance",
+    "severity": "Medium",
+    "stride": [
+      "Spoofing",
+      "Information Disclosure"
+    ],
+    "cia": [
+      "Confidentiality"
+    ],
+    "likelihood": 3,
+    "impact": 2,
+    "hipaa": "45 CFR § 164.308(a)(5)(i) - Security Awareness and Training",
+    "pcidss": "Req 12.6.3 - Security awareness training upon hire and at least every 12 months",
+    "recommendation": "Enroll workforce member in annual HIPAA/PCI refresher module, send automated reminder, and notify department manager if overdue > 30 days."
+  },
+  "TRN-02": {
+    "title": "No Verifiable Training Record for Active Workforce Member",
+    "category": "Workforce Training Compliance",
+    "severity": "Medium",
+    "stride": [
+      "Spoofing",
+      "Repudiation"
+    ],
+    "cia": [
+      "Confidentiality",
+      "Integrity"
+    ],
+    "likelihood": 3,
+    "impact": 3,
+    "hipaa": "45 CFR § 164.308(a)(5)(i) - Security Awareness and Training; 45 CFR § 164.308(a)(3)(ii)(B) - Workforce Clearance Procedure",
+    "pcidss": "Req 12.6.3 - Security awareness training upon hire and at least every 12 months",
+    "recommendation": "Verify active employment with HR. If employed, assign baseline onboarding training immediately; if departed, disable AD account."
+  },
+  "TRN-03": {
+    "title": "Orphaned or Out-of-Scope HR Training Record",
+    "category": "Workforce Training Compliance",
+    "severity": "Low",
+    "stride": [
+      "Repudiation"
+    ],
+    "cia": [
+      "Integrity"
+    ],
+    "likelihood": 1,
+    "impact": 2,
+    "hipaa": "45 CFR § 164.308(a)(3)(ii)(B) - Workforce Clearance Procedure",
+    "pcidss": "Req 8.2.4 - User ID lifecycle changes authorized and managed",
+    "recommendation": "Reconcile HR/LMS roster key against Active Directory or archive departed employee training record."
+  }
+}

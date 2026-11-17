@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - AD-Sentinel</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<main class="loginwrap">
+  <div class="login">
+    <div class="brand" id="brandline"><span class="brand-name">AD-Sentinel</span><span class="brand-sub">Identity security</span></div>
+    <form class="login-card form" id="login-form" novalidate>
+      <h1>Sign in</h1>
+      <div class="field"><label for="username">Username</label><input class="input" id="username" name="username" autocomplete="username" required></div>
+      <div class="field"><label for="password">Password</label><input class="input" id="password" name="password" type="password" autocomplete="current-password" required></div>
+      <p class="err" id="login-error" role="alert"></p>
+      <button class="btn primary" type="submit">Sign in</button>
+    </form>
+    <div class="login-card hidden" id="demo-help">
+      <h1>Demo mode</h1>
+      <p>This copy runs on synthetic demo data and has no passwords. Use the administrator or auditor sign-in link shown in the AD-Sentinel console window.</p>
+      <p>If that window was closed, start the demo again with start-demo.bat.</p>
+    </div>
+    <p class="login-foot">Runs on this computer only. Nothing is sent to another machine.</p>
+  </div>
+</main>
+<script type="module" src="/static/js/login.js"></script>
+</body>
+</html>

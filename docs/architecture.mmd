@@ -1,0 +1,32 @@
+flowchart LR
+  subgraph DC["Windows Server lab (domain controller)"]
+    AD[("Active Directory<br/>read-only queries")]
+    HR[/"HR training ledger<br/>(CSV)"/]
+    PS["Invoke-SentinelAssessment.ps1<br/>+ AD-Sentinel.Core.psm1<br/>audit modules A-E, 5x5 risk,<br/>coverage gate, fail-closed backup gate"]
+    AD --> PS
+    HR --> PS
+    PS --> JSON[/"Sentinel_Assessment_Latest.json"/]
+    PS --> SUM["invoke_ai_summary.py<br/>(scan-time summary)"]
+  end
+
+  subgraph APP["AD-Sentinel application (Python, 127.0.0.1 only)"]
+    ING["ingest.py<br/>validate + normalize,<br/>withhold grade if coverage incomplete"]
+    DB[("SQLite<br/>scans, identities, findings,<br/>tasks, cases, audit log")]
+    API["server.py<br/>sessions, roles, CSRF,<br/>JSON API, reports"]
+    AIA["ai_analyst.py<br/>evidence pack -> rules or local model<br/>-> citation and grounding checks"]
+    REP["reports.py + pdf_writer.py<br/>PDF, print view, CSV, JSON"]
+    UI["Browser UI<br/>Overview, Work Queue, Identities,<br/>Findings, AI Analyst, Reports"]
+    ING --> DB
+    DB --> API
+    API --> AIA
+    API --> REP
+    API <--> UI
+  end
+
+  OLL["Ollama (optional)<br/>localhost:11434"]
+  DEMO["demo_data.py<br/>synthetic clinic"]
+
+  JSON --> ING
+  DEMO --> ING
+  AIA -. "loopback only" .-> OLL
+  SUM -. "loopback only" .-> OLL

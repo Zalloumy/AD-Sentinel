@@ -1,0 +1,73 @@
+{
+  "ProjectName": "AD-Sentinel",
+  "Version": "3.0.0",
+  "Environment": {
+    "ExpectedDomain": "Healthclinic.local",
+    "OutputDirectory": "C:\\AD-Sentinel",
+    "HistoryDirectory": "C:\\AD-Sentinel\\History",
+    "LogsDirectory": "C:\\AD-Sentinel\\Logs",
+    "HRLedgerPath": "C:\\AD-Sentinel\\HR_Training_Ledger.csv",
+    "TrainingAssignmentsPath": "C:\\AD-Sentinel\\LMS_Training_Assignments.csv"
+  },
+  "AuditThresholds": {
+    "PciInactivityDays": 90,
+    "HipaaInactivityDays": 180,
+    "TrainingValidityDays": 365,
+    "ServiceAccountMaxPasswordAgeDays": 180,
+    "MinPasswordLength": 12,
+    "MaxPasswordAgeDays": 90,
+    "MaxLockoutThreshold": 10,
+    "MinLockoutDurationMinutes": 30,
+    "MinPasswordHistory": 4
+  },
+  "Scoping": {
+    "AdminWhitelist": [
+      "Administrator",
+      "da_admin"
+    ],
+    "WorkforceOUs": [
+      "Clinic-Staff",
+      "Clinic-Admins"
+    ],
+    "ServiceAccountOUs": [
+      "Service-Accounts"
+    ],
+    "AuditExtendedTier0Groups": true
+  },
+  "DisasterRecoveryGate": {
+    "MaxBackupAgeHours": 24,
+    "RequireSystemStateOrAD": true,
+    "AllowArbitraryVssShadow": false,
+    "GateAuditLogPath": "C:\\AD-Sentinel\\Logs\\SafetyGate_Audit.jsonl"
+  },
+  "Notifications": {
+    "Enabled": true,
+    "DeliveryMode": "PickupDirectory",
+    "PickupDirectory": "C:\\AD-Sentinel\\MailPickup",
+    "SmtpServer": "localhost",
+    "SmtpPort": 25,
+    "UseSsl": false,
+    "FromAddress": "ad-sentinel@healthclinic.local",
+    "SecurityAdminAddress": "secops-admin@healthclinic.local",
+    "ClinicManagerAddress": "clinic-manager@healthclinic.local",
+    "HrComplianceAddress": "hr-compliance@healthclinic.local",
+    "MaxRetryCount": 3,
+    "RetryDelaySeconds": 2,
+    "NotificationLedgerPath": "C:\\AD-Sentinel\\Logs\\Notification_History.csv"
+  },
+  "LocalAI": {
+    "Enabled": true,
+    "OllamaEndpoint": "http://127.0.0.1:11434/api/generate",
+    "Model": "llama3.2:3b",
+    "TimeoutSeconds": 30,
+    "AnonymizeIdentities": false
+  },
+  "Lab": {
+    "AllowSyntheticDateTags": false
+  },
+  "Application": {
+    "Host": "127.0.0.1",
+    "Port": 8765,
+    "DatabasePath": "C:\\AD-Sentinel\\data\\ad-sentinel.sqlite"
+  }
+}
