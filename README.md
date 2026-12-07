@@ -1,5 +1,9 @@
 # AD-Sentinel
 
+[![Download AD-Sentinel 3.0.0](https://img.shields.io/badge/Download%20ZIP-v3.0.0-167D68?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Zalloumy/AD-Sentinel/archive/refs/heads/main.zip)
+
+**Version 3.0.0** · Python 3.10+ · [Quick start](#quick-start)
+
 AD-Sentinel is an Active Directory security auditing project I built for small healthcare clinics.
 
 I started this project because employee accounts can remain active long after someone leaves a company. I wanted to make it easier for IT teams to spot these problems, understand the risks and keep track of what needs to be fixed.
