@@ -17,7 +17,7 @@ The dashboard runs locally, and the included demo uses fictional clinic data. Su
 You need Python 3.10 or newer. Nothing else needs to be installed.
 
 1. Install Python from <https://www.python.org/downloads/>. During setup, tick **Add python.exe to PATH**.
-2. Unzip the project to a folder, for example `C:\AD-Sentinel`.
+2. On GitHub, select **Code → Download ZIP**, extract the ZIP, and open the folder containing `run_app.py`.
 3. Double-click **`start-demo.bat`**.
 4. A console window opens and your browser signs you in as the administrator.
    Keep the console window open while you use the demo.
@@ -37,6 +37,16 @@ Everything in the demo is synthetic. `--reset` rebuilds the demo data. The demo 
 automatically when it was last seeded on a different day, so dates and overdue tasks stay consistent.
 
 On macOS or Linux: `./start-demo.sh`.
+
+## Try the demo
+
+- Open **Overview** and select **Continue investigation**.
+- Review the **Evidence**, **Checklist**, **Timeline**, and **Tasks** tabs of the fictional offboarding case.
+- Open **Findings** to inspect a risk rating and suggested manual fix.
+- Open **Reports** to preview and download a report.
+- For an independent check of the Python application, open PowerShell in the project folder and run `py -3 -m unittest discover -s tests -v`.
+
+The demo and Python tests do not require a domain controller or an AI model. The demo is a separate mode from the live assessment engine.
 
 ## Features
 
@@ -80,7 +90,9 @@ More screenshots, including the dark theme and mobile layouts, are available in 
 
 ## Architecture
 
-![Architecture](docs/architecture.svg)
+[![System architecture](docs/system-architecture.svg)](https://raw.githubusercontent.com/Zalloumy/AD-Sentinel/main/docs/system-architecture.svg)
+
+[View the SQLite database diagram](docs/database-erd.svg) · [Open the full-size system diagram](https://raw.githubusercontent.com/Zalloumy/AD-Sentinel/main/docs/system-architecture.svg)
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for components, data flow and the security model.
 
