@@ -155,7 +155,7 @@ Automated tests are optional. Open PowerShell in the folder containing `run_app.
 py -3 -m unittest discover -s tests -v
 ```
 
-Version 3.0.0 passed 55 Python tests and 84 browser checks on Linux. A fresh ZIP download also launched successfully on Windows with Python 3.14. On that Windows installation, 54 of 55 Python tests passed; the remaining test expected a different error message for an unavailable local AI model. Rule-based fallback still worked.
+Version 3.0.0 passed 55 Python tests and 84 browser checks on Linux. A fresh ZIP download also launched successfully on Windows with Python 3.14. On that Windows installation, 54 of 55 Python tests passed. The one failure was a timing issue in the test: Windows takes about 2 seconds to refuse a connection to a closed port, which used up the test's 2-second limit. The test now allows 10 seconds. Rule-based fallback worked either way.
 
 See [validation notes](docs/VALIDATION.md) for the original Linux test results, test coverage and outstanding checks. Live Active Directory integration and PowerShell runtime validation remain incomplete for this release.
 

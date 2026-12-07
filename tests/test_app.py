@@ -244,7 +244,8 @@ class AnalystTests(unittest.TestCase):
         self.assertIn("within 1 seconds", brief["fallback_reason"])
 
     def test_model_not_running_is_reported_plainly(self) -> None:
-        cfg = dict(self.cfg, OllamaEndpoint="http://127.0.0.1:9/api/generate", TimeoutSeconds=2)
+        # Windows retries a refused connection for about 2 seconds, so allow more than that.
+        cfg = dict(self.cfg, OllamaEndpoint="http://127.0.0.1:9/api/generate", TimeoutSeconds=10)
         brief = ai_analyst.explain(self.store, cfg, "posture")
         self.assertEqual((brief["source"], brief["fallback_reason"]), ("rules", "Ollama is not running on this computer."))
 
