@@ -22,12 +22,13 @@ You need Python 3.10 or newer. Nothing else needs to be installed.
 4. A console window opens and your browser signs you in as the administrator.
    Keep the console window open while you use the demo.
 
-To start it from PowerShell instead:
+To start it from PowerShell, open the extracted folder containing `run_app.py` in File Explorer. Type `powershell` in the address bar and press Enter. Then run:
 
 ```powershell
-cd C:\AD-Sentinel
-py -3 run_app.py --demo --reset
+py -3 run_app.py --demo
 ```
+
+Use `--demo --reset` instead if you want to restore the original fictional demo records. This deletes the existing demo database.
 
 The console prints two sign-in links: **Administrator** (can edit) and **Auditor** (read-only). They work only
 while that window is open. If port 8765 is busy, the next free port up to 8774 is used and printed.
