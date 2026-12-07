@@ -12,31 +12,51 @@ The dashboard runs locally, and the included demo uses fictional clinic data. Su
 
 ![Overview](docs/screenshots/overview.png)
 
-## Run the demo on Windows
+## Quick start
 
-You need Python 3.10 or newer. Nothing else needs to be installed.
+**Requirement:** Python 3.10 or newer. The demo does not require Active Directory, a virtual machine or an AI model.
 
-1. Install Python from <https://www.python.org/downloads/>. During setup, tick **Add python.exe to PATH**.
-2. On GitHub, select **Code → Download ZIP**, extract the ZIP, and open the folder containing `run_app.py`.
-3. Double-click **`start-demo.bat`**.
-4. A console window opens and your browser signs you in as the administrator.
-   Keep the console window open while you use the demo.
+### Windows
 
-To start it from PowerShell, open the extracted folder containing `run_app.py` in File Explorer. Type `powershell` in the address bar and press Enter. Then run:
+1. Install [Python](https://www.python.org/downloads/) if needed. Select **Add python.exe to PATH** during installation.
+2. Select **Code → Download ZIP** on this repository.
+3. Right-click the ZIP and select **Extract All**. You can extract it anywhere, such as Downloads, Documents or Desktop.
+4. Open the extracted folder containing `run_app.py` and `start-demo.bat`.
+5. Double-click `start-demo.bat`. Keep the console window open while using the application in your browser.
+
+### PowerShell
+
+You do not need to move the project to a particular location or open PowerShell as administrator.
+
+1. In File Explorer, open the folder containing `run_app.py`. Open any additional nested folders until you see the file.
+2. Click the File Explorer address bar, type `powershell` and press Enter. PowerShell will open in that exact folder.
+3. Check that you are in the right place:
+
+```powershell
+Test-Path .\run_app.py
+```
+
+If the result is `True`, start the application:
 
 ```powershell
 py -3 run_app.py --demo
 ```
 
-Use `--demo --reset` instead if you want to restore the original fictional demo records. This deletes the existing demo database.
+If the result is `False`, return to File Explorer and locate the folder containing `run_app.py` before trying again.
 
-The console prints two sign-in links: **Administrator** (can edit) and **Auditor** (read-only). They work only
-while that window is open. If port 8765 is busy, the next free port up to 8774 is used and printed.
+If PowerShell is already open elsewhere, copy the project folder's full path from File Explorer and use `Set-Location -LiteralPath` followed by that path in quotes. For example, if you extracted the ZIP into Downloads:
 
-Everything in the demo is synthetic. `--reset` rebuilds the demo data. The demo also rebuilds itself
-automatically when it was last seeded on a different day, so dates and overdue tasks stay consistent.
+```powershell
+Set-Location -LiteralPath "$env:USERPROFILE\Downloads\AD-Sentinel-main"
+```
 
-On macOS or Linux: `./start-demo.sh`.
+That path is only an example; use the actual extracted folder on your computer.
+
+The console prints the local browser address and demo sign-in links for **Administrator** and **Auditor**. Keep the console open. If port 8765 is occupied, the app selects another free port up to 8774.
+
+The demo uses fictional clinic data. Use `--demo --reset` to restore the original demo records; this removes existing changes to the demo database.
+
+On macOS or Linux, open a terminal in the extracted project folder and run `bash start-demo.sh`.
 
 ## Try the demo
 
@@ -44,7 +64,7 @@ On macOS or Linux: `./start-demo.sh`.
 - Review the **Evidence**, **Checklist**, **Timeline**, and **Tasks** tabs of the fictional offboarding case.
 - Open **Findings** to inspect a risk rating and suggested manual fix.
 - Open **Reports** to preview and download a report.
-- For an independent check of the Python application, open PowerShell in the project folder and run `py -3 -m unittest discover -s tests -v`.
+- To run the automated Python checks, follow the Tests section below.
 
 The demo and Python tests do not require a domain controller or an AI model. The demo is a separate mode from the live assessment engine.
 
@@ -107,19 +127,27 @@ original lab setup script that creates the synthetic clinic accounts.
 
 These results refer to the 3.0 version currently in this repository. See [validation notes](docs/VALIDATION.md) for the checks performed and their limitations.
 
-Double-click **`run-tests.bat`**, or run:
+### Python tests
+
+Open PowerShell from the extracted project folder as described in Quick start. Confirm that the tests folder is present:
 
 ```powershell
-py -3 -m unittest discover -s tests -v                                   # 55 Python tests
-powershell -ExecutionPolicy Bypass -File tests\Test-PowerShellSyntax.ps1 # real PowerShell parser
-powershell -ExecutionPolicy Bypass -File tests\Test-BackupSafetyGate.ps1 # backup gate, synthetic
-powershell -ExecutionPolicy Bypass -File tests\Test-OfflineAssessment.ps1 # full scan on mock data
-py -3 tests\e2e_browser.py        # optional: needs  pip install playwright  and  python -m playwright install chromium
-py -3 tools\check_powershell_lexical.py  # lexical check when PowerShell is not available
+Test-Path .\tests\test_app.py
 ```
 
-The PowerShell tests use injected mock data only. They do not import the ActiveDirectory module,
-contact a domain controller, send mail or call an AI endpoint.
+When this returns `True`, run:
+
+```powershell
+py -3 -m unittest discover -s tests -v
+```
+
+The current 3.0 release contains 55 Python tests. A successful run ends with `OK`. These tests do not require Active Directory or Ollama.
+
+### Additional validation
+
+The optional browser suite requires Playwright and Chromium. See [validation notes](docs/VALIDATION.md) for scope and results.
+
+The PowerShell parser and runtime tests are separate from the Python tests. Review the scripts and use an isolated Windows test machine, not a production domain controller. The PowerShell runtime checks for this repository version have not been completed.
 
 ### Results for this release
 
@@ -135,7 +163,7 @@ contact a domain controller, send mail or call an AI endpoint.
 ## Testing and limitations
 
 - **PowerShell has not been executed** in this release's build environment. The scan engine changes were
-  checked by review and a lexical checker only. Run the three PowerShell tests on Windows first.
+  checked by review and a lexical checker only.
 - **Not tested against live systems:** Active Directory, Windows Server Backup, event logs, SMTP, the scheduled
   task, a real Ollama model, and import of a scan file from a real lab.
 - **Windows:** the batch files and paths were written for Windows but checked on Linux only.
