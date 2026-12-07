@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    AD-Sentinel 2.0 - Full Assessment, Risk Scoring, Notification, AI Summary, and
+    AD-Sentinel 3.0 - Full Assessment, Risk Scoring, Notification, AI Summary, and
     Interactive Dashboard Orchestrator.
 .DESCRIPTION
     Coordinates single-pass read-only Active Directory auditing, contextual 5x5 risk
@@ -1003,7 +1003,7 @@ Set-Content @dashSetParams
 
 Write-Host ''
 $doneBanner = @{
-    Object          = ('[+] AD-Sentinel 2.0 assessment finished. Score: {0} (Grade {1}, coverage {2}) | Max Risk: {3}/25' -f $(if ($null -ne $assessment.LegacyScore) { '{0}/100' -f $assessment.LegacyScore } else { 'not available' }), $assessment.LegacyGrade, $assessment.CoverageStatus, $assessment.MaxRiskScore)
+    Object          = ('[+] AD-Sentinel 3.0 assessment finished. Score: {0} (Grade {1}, coverage {2}) | Max Risk: {3}/25' -f $(if ($null -ne $assessment.LegacyScore) { '{0}/100' -f $assessment.LegacyScore } else { 'not available' }), $assessment.LegacyGrade, $assessment.CoverageStatus, $assessment.MaxRiskScore)
     ForegroundColor = $(if ($assessment.CoverageStatus -eq 'Complete') { 'Green' } else { 'Yellow' })
 }
 Write-Host @doneBanner

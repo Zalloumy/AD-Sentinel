@@ -1424,7 +1424,7 @@ function Invoke-SentinelAuditEngine {
 function Test-SentinelBackupSafetyGate {
     <#
     .SYNOPSIS
-        Fail-closed Disaster Recovery Safety Gate for AD-Sentinel 2.0.
+        Fail-closed Disaster Recovery Safety Gate for AD-Sentinel 3.0.
     .DESCRIPTION
         Evaluates Windows Server Backup metadata and reports three distinct states:
           1. BackupDetected   - Whether any backup record with a valid timestamp exists.

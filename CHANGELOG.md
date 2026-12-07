@@ -1,6 +1,6 @@
 # Changelog
 
-## 3.0.1 - UI maintenance patch (November 2026)
+## 3.0.0 - UI maintenance fixes (November 2026)
 
 - Fixed an unintended CSS collision between the logo's `.brand` class and the branded account / employee avatars. Branded avatars now respect their declared dimensions.
 - Moved the account popover out of the scrolling navigation rail; it is positioned within the visible viewport, including on narrow screens.

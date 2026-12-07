@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AD-Sentinel 2.0 — Protected Localhost Security Governance Portal.
+AD-Sentinel 3.0 — Protected Localhost Security Governance Portal.
 
 File location: C:\\AD-Sentinel\\src\\portal\\sentinel_portal.py
 
@@ -1044,7 +1044,7 @@ def initialize_credentials_interactive(target_path: Path) -> int:
 
     try:
         users_payload = {
-            "version": "2.0.0",
+            "version": "3.0.0",
             "generated_utc": utc_now_iso(),
             "kdf": f"pbkdf2_hmac_{PBKDF2_ALGORITHM}",
             "users": {
@@ -1286,7 +1286,7 @@ def run_self_test() -> int:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="AD-Sentinel 2.0 Protected Localhost Security Governance Portal"
+        description="AD-Sentinel 3.0 Protected Localhost Security Governance Portal"
     )
     parser.add_argument(
         "--config",
