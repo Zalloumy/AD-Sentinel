@@ -23,7 +23,7 @@ The dashboard runs locally, and the included demo uses fictional clinic data. Su
 ### Windows
 
 1. Install [Python](https://www.python.org/downloads/) if needed. Select **Add python.exe to PATH** during installation.
-2. Select **Code → Download ZIP** on this repository.
+2. Click the **Download ZIP — v3.0.0** badge above, or select **Code → Download ZIP**.
 3. Right-click the ZIP and select **Extract All**. You can extract it anywhere, such as Downloads, Documents or Desktop.
 4. Open the extracted folder. Windows may create two folders named `AD-Sentinel-main`. If so, open the inner folder until you can see `run_app.py`, `start-demo.bat`, and `tests`.
 5. Double-click `start-demo.bat`. Keep the console window open while using the application in your browser.
@@ -89,9 +89,8 @@ On macOS or Linux, open a terminal in the extracted project folder and run `bash
 - Review the **Evidence**, **Checklist**, **Timeline**, and **Tasks** tabs of the fictional offboarding case.
 - Open **Findings** to inspect a risk rating and suggested manual fix.
 - Open **Reports** to preview and download a report.
-- To run the automated Python checks, follow the Tests section below.
 
-The demo and Python tests do not require a domain controller or an AI model. The demo is a separate mode from the live assessment engine.
+The demo is separate from the live assessment engine. Automated tests are optional and are not required to use the demo.
 
 ## Features
 
@@ -148,60 +147,26 @@ The assessment engine is designed to collect directory information and export it
 Paths, thresholds and the admin allow-list are in `config/sentinel.config.json`. `legacy/phase1/` holds the
 original lab setup script that creates the synthetic clinic accounts.
 
-## Tests
+## Development and testing
 
-These results refer to the 3.0 version currently in this repository. See [validation notes](docs/VALIDATION.md) for the checks performed and their limitations.
-
-### Python tests
-
-Open PowerShell from the extracted project folder as described in Quick start. Confirm that the tests folder is present:
-
-```powershell
-Test-Path .\tests\test_app.py
-```
-
-When this returns `True`, run:
+Automated tests are optional. Open PowerShell in the folder containing `run_app.py`, as described in Quick start, and run:
 
 ```powershell
 py -3 -m unittest discover -s tests -v
 ```
 
-The current 3.0 release contains 55 Python tests. A successful run ends with `OK`. These tests do not require Active Directory or Ollama.
+Version 3.0.0 passed 55 Python tests and 84 browser checks on Linux. A fresh ZIP download also launched successfully on Windows with Python 3.14. On that Windows installation, 54 of 55 Python tests passed; the remaining test expected a different error message for an unavailable local AI model. Rule-based fallback still worked.
 
-### Additional validation
+See [validation notes](docs/VALIDATION.md) for the original Linux test results, test coverage and outstanding checks. Live Active Directory integration and PowerShell runtime validation remain incomplete for this release.
 
-The optional browser suite requires Playwright and Chromium. See [validation notes](docs/VALIDATION.md) for scope and results.
+## Usage notes
 
-The PowerShell parser and runtime tests are separate from the Python tests. Review the scripts and use an isolated Windows test machine, not a production domain controller. The PowerShell runtime checks for this repository version have not been completed.
+- The demo uses fictional data, and remediation suggestions are previews only.
+- Investigation checklist confirmations are human attestations, not proof from a subsequent scan.
+- Run the application locally; it is not intended for production deployment or network exposure.
+- AD-Sentinel does not certify HIPAA or PCI DSS compliance.
 
-### Results for this release
-
-| Suite | Result | Where it ran |
-|---|---|---|
-| Python unit, API, database, export tests (55) | **Passed** | Linux, Python 3.11, 3.12 and 3.13 |
-| Original portal self-test | **Passed** | same |
-| Browser end-to-end (84 checks: every screen, phone and tablet widths, both roles, a simulated Ollama server) | **Passed** | Headless Chromium on Linux |
-| JavaScript syntax (`node --check` on every UI module) | **Passed** | Node 22 on Linux |
-| PowerShell lexical check (9 files) | **Passed** | Python tool; not a full parse |
-| `Test-PowerShellSyntax.ps1`, `Test-BackupSafetyGate.ps1`, `Test-OfflineAssessment.ps1` | **Not run** | No PowerShell in the build environment |
-
-## Testing and limitations
-
-- **PowerShell has not been executed** in this release's build environment. The scan engine changes were
-  checked by review and a lexical checker only.
-- **Not tested against live systems:** Active Directory, Windows Server Backup, event logs, SMTP, the scheduled
-  task, a real Ollama model, and import of a scan file from a real lab.
-- **Windows:** the batch files and paths were written for Windows but checked on Linux only.
-- **Fixes are previews only.** There is no automatic remediation, and the backup gate never reports "allowed".
-- **"Verified" in an investigation is an attestation**: a person recorded a confirmation and what it is based on.
-- **The application serves plain HTTP on 127.0.0.1.** Do not expose it to a network.
-- **Typed questions without a model are matched to a topic by keywords.** A question the rules cannot match gets the standard summary, and the answer says so.
-- **Browsers tested:** Chromium only. Firefox and Safari were not run.
-- **The AI checks catch invented IDs, account names and uncited statements**, but cannot prove that a
-  correctly cited sentence is a faithful summary. Read model output as a draft.
-- **This is a technical check tool.** It does not certify HIPAA or PCI DSS compliance and is not a HIPAA risk analysis.
-
-Release history is in [CHANGELOG.md](CHANGELOG.md). Notes on the latest UI fixes are in [docs/UI_MAINTENANCE.md](docs/UI_MAINTENANCE.md).
+See [CHANGELOG.md](CHANGELOG.md) for release history and [docs/UI_MAINTENANCE.md](docs/UI_MAINTENANCE.md) for UI notes.
 
 ## Repository layout
 
