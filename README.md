@@ -25,8 +25,22 @@ The dashboard runs locally, and the included demo uses fictional clinic data. Su
 1. Install [Python](https://www.python.org/downloads/) if needed. Select **Add python.exe to PATH** during installation.
 2. Select **Code → Download ZIP** on this repository.
 3. Right-click the ZIP and select **Extract All**. You can extract it anywhere, such as Downloads, Documents or Desktop.
-4. Open the extracted folder containing `run_app.py` and `start-demo.bat`.
+4. Open the extracted folder. Windows may create two folders named `AD-Sentinel-main`. If so, open the inner folder until you can see `run_app.py`, `start-demo.bat`, and `tests`.
 5. Double-click `start-demo.bat`. Keep the console window open while using the application in your browser.
+
+A common folder layout after extraction is:
+
+```text
+Downloads/
+  AD-Sentinel-main/
+    AD-Sentinel-main/       <-- Open this folder
+      start-demo.bat
+      run_app.py
+      tests/
+      src/
+```
+
+If your ZIP extracts into a single `AD-Sentinel-main` folder, use that folder instead.
 
 ### PowerShell
 
@@ -54,7 +68,14 @@ If PowerShell is already open elsewhere, copy the project folder's full path fro
 Set-Location -LiteralPath "$env:USERPROFILE\Downloads\AD-Sentinel-main"
 ```
 
-That path is only an example; use the actual extracted folder on your computer.
+If `Test-Path .\run_app.py` returns `False` and you see a second `AD-Sentinel-main` folder, enter it:
+
+```powershell
+Set-Location .\AD-Sentinel-main
+Test-Path .\run_app.py
+```
+
+These paths are examples; use the actual extracted folder on your computer. Run the launch and test commands only from the folder containing `run_app.py`.
 
 The console prints the local browser address and demo sign-in links for **Administrator** and **Auditor**. Keep the console open. If port 8765 is occupied, the app selects another free port up to 8774.
 
