@@ -1,20 +1,14 @@
 # AD-Sentinel
 
-[![Static and unit checks](https://github.com/Zalloumy/AD-Sentinel/actions/workflows/tests.yml/badge.svg)](https://github.com/Zalloumy/AD-Sentinel/actions/workflows/tests.yml)
+AD-Sentinel is an Active Directory security auditing project I built for small healthcare clinics.
 
-**Project status:** educational prototype; the GUI demo uses synthetic data. [Verified tests and limitations](docs/VALIDATION.md) · [Security guidance](SECURITY.md).
+I started this project because employee accounts can remain active long after someone leaves a company. I wanted to make it easier for IT teams to spot these problems, understand the risks and keep track of what needs to be fixed.
 
+The project combines a PowerShell audit engine with a Python web application. It is designed to identify inactive accounts, unnecessary administrator privileges, weak password settings and other access risks. The dashboard brings findings, account details, investigations and reports into one place.
 
-Identity security and IT follow-up for small healthcare clinics and the IT providers who support them.
+One of my main goals was to make sure that marking a task as done is not confused with verifying that a security issue has been fixed.
 
-A read-only PowerShell scan audits an on-premises Active Directory domain for dormant accounts,
-excess admin rights, weak credentials, Kerberos exposure and overdue security training, and maps each
-result to HIPAA Security Rule and PCI DSS controls. A local Python application turns the results into a
-work queue, identity timelines, an offboarding investigation with evidence tracking, evidence-grounded
-AI explanations and printable reports.
-
-**AD-Sentinel never changes Active Directory.** Every fix is shown as a preview for a person to approve and
-carry out by hand. The backup safety gate fails closed, and the application only listens on `127.0.0.1`.
+The dashboard runs locally, and the included demo uses fictional clinic data. Suggested fixes are previews for manual review, not automatic changes to Active Directory.
 
 ![Overview](docs/screenshots/overview.png)
 
@@ -43,7 +37,7 @@ automatically when it was last seeded on a different day, so dates and overdue t
 
 On macOS or Linux: `./start-demo.sh`.
 
-## What it does
+## Features
 
 | Screen | What you can do |
 |---|---|
@@ -55,15 +49,13 @@ On macOS or Linux: `./start-demo.sh`.
 | **Reports** | Preview the summary and investigation reports before downloading PDF, CSV or JSON |
 | **Settings** | Theme, scan source and coverage, AI model status, protections, session and the activity log |
 
-**Offboarding investigation (OFF-2026-014).** A synthetic medical records clerk left the clinic, but her
-account is still enabled and shows a sign-in four days later. The investigation workspace keeps the person, the
-key dates and verification progress in a fixed header, with five tabs: Summary (what is blocking closure),
-Evidence (15 items, each marked verified, not verified, no evidence or conflicting), Checklist (8 verifications),
-Timeline and Tasks. Marking a check as verified requires a note saying what the confirmation is based on.
-The case report downloads as a PDF.
+### Employee offboarding
 
-**AI Analyst.** Each answer is built from a numbered evidence pack and cites it. With no model, built-in rules
-write the answer and it is labelled **"Rule-based answer. No AI model was used."** Suggested questions and typed
+The demo follows a medical records employee who has left a clinic but still has an enabled directory account. You can review the case, look at the available evidence, track missing confirmations and assign follow-up tasks. The investigation includes a checklist, timeline and downloadable PDF report.
+
+### AI Analyst
+
+The analyst helps explain findings using the evidence available in the application. Answers cite numbered evidence records. If no local AI model is available, the application uses built-in rules and displays **"Rule-based answer. No AI model was used."** Suggested questions and typed
 questions are matched to a topic by rules (what is confirmed, what is not, next steps, why it matters). If [Ollama](https://ollama.com) is running locally,
 the model's answer is shown as **"AI response"** with the model name, but only after these checks:
 
@@ -83,8 +75,7 @@ To try the local model: install Ollama, run `ollama pull llama3.2:3b`, then star
 |---|---|
 | ![Investigation](docs/screenshots/investigation.png) | ![AI Analyst](docs/screenshots/ai-analyst-local-model.png) |
 
-Every screen is in [`docs/screenshots`](docs/screenshots), including dark theme, tablet and phone widths. The screenshots
-were captured on Linux, where the interface falls back to the Inter typeface. On Windows it uses Segoe UI.
+More screenshots, including the dark theme and mobile layouts, are available in [`docs/screenshots`](docs/screenshots).
 
 ## Architecture
 
@@ -92,27 +83,16 @@ were captured on Linux, where the interface falls back to the Inter typeface. On
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for components, data flow and the security model.
 
-## Use with a real lab
+## Active Directory lab integration
 
-This requires a Windows Server domain controller in an **isolated lab**. Do not point it at a production domain.
-
-```powershell
-# 1. On the domain controller, as an administrator (read-only scan)
-cd C:\AD-Sentinel
-Unblock-File -Path .\src\*.ps*, .\tests\*.ps1     # if the ZIP was downloaded
-powershell -ExecutionPolicy Bypass -File .\src\Invoke-SentinelAssessment.ps1
-
-# 2. Create the application passwords once (stored only as salted hashes)
-py -3 run_app.py --init-credentials
-
-# 3. Start the application, sign in, then Settings > Data and scan > Import the latest scan
-py -3 run_app.py
-```
+The assessment engine is designed to collect directory information and export it as JSON for import into the dashboard. Live assessment and import have not been validated end to end for the version in this repository. Use an isolated lab and review the offline test results before attempting any real assessment. Do not use it in production.
 
 Paths, thresholds and the admin allow-list are in `config/sentinel.config.json`. `legacy/phase1/` holds the
 original lab setup script that creates the synthetic clinic accounts.
 
 ## Tests
+
+These results refer to the 3.0 version currently in this repository. See [validation notes](docs/VALIDATION.md) for the checks performed and their limitations.
 
 Double-click **`run-tests.bat`**, or run:
 
@@ -138,7 +118,7 @@ contact a domain controller, send mail or call an AI endpoint.
 | PowerShell lexical check (9 files) | **Passed** | Python tool; not a full parse |
 | `Test-PowerShellSyntax.ps1`, `Test-BackupSafetyGate.ps1`, `Test-OfflineAssessment.ps1` | **Not run** | No PowerShell in the build environment |
 
-## Known limitations
+## Testing and limitations
 
 - **PowerShell has not been executed** in this release's build environment. The scan engine changes were
   checked by review and a lexical checker only. Run the three PowerShell tests on Windows first.
@@ -180,4 +160,4 @@ legacy/phase1/             original Phase 1 lab setup and audit scripts
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Change it if your course or employer requires something else.
+MIT. See [LICENSE](LICENSE).
