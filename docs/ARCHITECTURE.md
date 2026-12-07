@@ -1,8 +1,14 @@
 # Architecture
 
-![Architecture](architecture.svg)
+[![System architecture](system-architecture.svg)](https://raw.githubusercontent.com/Zalloumy/AD-Sentinel/main/docs/system-architecture.svg)
 
-The diagram source is [`architecture.mmd`](architecture.mmd) (Mermaid).
+## Database relationships
+
+[![SQLite schema](database-erd.svg)](https://raw.githubusercontent.com/Zalloumy/AD-Sentinel/main/docs/database-erd.svg)
+
+The database diagram shows selected columns from [`src/app/db.py`](../src/app/db.py). Solid lines denote declared foreign keys; dashed lines denote application-level relationships.
+
+The original flowchart source is [`architecture.mmd`](architecture.mmd) (Mermaid).
 
 ## Two halves
 
