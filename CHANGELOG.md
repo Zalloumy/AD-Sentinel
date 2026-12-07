@@ -1,4 +1,6 @@
-## 3.0 UI maintenance patch (November 2026)
+# Changelog
+
+## 3.0.1 - UI maintenance patch (November 2026)
 
 - Fixed an unintended CSS collision between the logo's `.brand` class and the branded account / employee avatars. Branded avatars now respect their declared dimensions.
 - Moved the account popover out of the scrolling navigation rail; it is positioned within the visible viewport, including on narrow screens.
@@ -6,8 +8,7 @@
 - Widened desktop workspaces and improved panel min-width, padding and text wrapping to reduce unintended clipping.
 - Added browser regression checks for theme synchronization, account popover fit and avatar sizing; the existing Python security and API logic is unchanged.
 - Only frontend CSS/JavaScript and browser-test infrastructure were modified. The AD/PowerShell engine was not edited or executed.
-
-# Changelog
+- Browser test now runs 84 checks (was 77).
 
 ## 3.0.0 - interface redesign
 

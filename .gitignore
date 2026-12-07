@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+
+# Demo and application data (created when the app runs)
+data/
+demo/data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Credentials and lab secrets
+config/portal_users.json
+Lab_Credentials.csv
+*.pem
+*.key
+.env
+
+# Scan output from a real lab
+Sentinel_Assessment_*.json
+!demo/sample_assessment.json
+AD-Sentinel-Dashboard.html
+
+# Test and editor leftovers
+test-results/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

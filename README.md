@@ -114,7 +114,8 @@ contact a domain controller, send mail or call an AI endpoint.
 |---|---|---|
 | Python unit, API, database, export tests (55) | **Passed** | Linux, Python 3.11, 3.12 and 3.13 |
 | Original portal self-test | **Passed** | same |
-| Browser end-to-end (77 checks: every screen, phone and tablet widths, both roles, a simulated Ollama server) | **Passed** | Headless Chromium on Linux |
+| Browser end-to-end (84 checks: every screen, phone and tablet widths, both roles, a simulated Ollama server) | **Passed** | Headless Chromium on Linux |
+| JavaScript syntax (`node --check` on every UI module) | **Passed** | Node 22 on Linux |
 | PowerShell lexical check (9 files) | **Passed** | Python tool; not a full parse |
 | `Test-PowerShellSyntax.ps1`, `Test-BackupSafetyGate.ps1`, `Test-OfflineAssessment.ps1` | **Not run** | No PowerShell in the build environment |
 
@@ -134,10 +135,7 @@ contact a domain controller, send mail or call an AI endpoint.
   correctly cited sentence is a faithful summary. Read model output as a draft.
 - **This is a technical check tool.** It does not certify HIPAA or PCI DSS compliance and is not a HIPAA risk analysis.
 
-
-### UI maintenance fixes
-
-The UI maintenance package corrects branded avatar sizes, account-menu clipping, theme-selector synchronization, and several layout overflow issues. See [UI Maintenance Notes](docs/UI_MAINTENANCE.md) for verification results and remaining browser/Windows testing limitations.
+Release history is in [CHANGELOG.md](CHANGELOG.md). Notes on the latest UI fixes are in [docs/UI_MAINTENANCE.md](docs/UI_MAINTENANCE.md).
 
 ## Repository layout
 
@@ -154,7 +152,8 @@ src/app/                   application: server, SQLite store, ingest, schemas, A
 scripts/                   lab helper and scheduled-task registration (not run by anything here)
 tests/                     Python, browser and PowerShell tests
 tools/                     catalog export, PowerShell lexical checker
-docs/                      architecture, demo script, screenshots
+docs/                      architecture, demo script, validation notes, screenshots
+demo/                      sample scan file (synthetic); the demo database is created in demo/data/
 legacy/phase1/             original Phase 1 lab setup and audit scripts
 ```
 

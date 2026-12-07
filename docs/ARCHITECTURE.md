@@ -28,6 +28,21 @@ Two gates protect the result:
 - **Backup safety gate.** It fails closed: it reports `BLOCKED` unless a recent, healthy, System State backup is
   found. Even then, remediation stays preview-only in this release.
 
+After the audit modules, the orchestrator runs these steps in order:
+
+1. Backup safety gate (`Test-SentinelBackupSafetyGate`), then a remediation plan (`Invoke-SentinelRemediation`)
+   that only returns the commands it would run, marked "Read-Only Preview".
+2. Comparison with the previous scan (`Compare-SentinelScanHistory`): new, resolved and unchanged findings.
+3. Recent security events from the domain controller log (`Get-SentinelSecurityEvents`), unless mock events are supplied.
+4. Notifications (`Send-SentinelNotifications`), skipped with `-SkipNotifications` and never sent in offline tests.
+5. Training follow-up queue from the HR ledger (`Update-SentinelTrainingWorkflow`).
+6. Output: `Sentinel_Assessment_Latest.json` (imported by the application), a dated history copy, a CSV of
+   findings, a standalone `AD-Sentinel-Dashboard.html`, and an optional scan-time AI summary
+   (`src/ai/invoke_ai_summary.py`, skipped with `-SkipAI`).
+
+All of these can run offline with `-MockData`, `-SimulatedBackupSets`, `-MockSecurityEvents` and `-OfflineTestRoot`,
+which is how `tests/Test-OfflineAssessment.ps1` exercises the full scan without a domain controller.
+
 **Application (Python, standard library only).** It runs on any machine, binds to `127.0.0.1` and stores its
 data in SQLite.
 

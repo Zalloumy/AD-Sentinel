@@ -2,18 +2,20 @@
 
 AD-Sentinel 3.0 is a **student security engineering prototype**. The interactive demo uses fictional identities and findings. No production security certification is claimed.
 
-## Independently checked while preparing this repository (2026-11-17)
+## Checks run on the final version (2026-12-06)
 
 | Check | Outcome | Scope |
 |---|---|---|
-| Python standard-library unit/API tests | **55 passed** | `python -m unittest discover -s tests -q` on Python 3.13, Linux container |
+| Python standard-library unit/API tests | **55 passed** | `python -m unittest discover -s tests -v` on Python 3.13, Linux |
+| Browser end-to-end | **84 passed, 0 failed** | `python tests/e2e_browser.py`, headless Chromium (Playwright 1.63), Linux |
 | Frontend JavaScript syntax | **Passed** | `node --check` on all `src/app/static/js/*.js` and `views/*.js` |
 | PowerShell lexical checker | **9 files passed** | Finds obvious textual problems, **not** a PowerShell parse or runtime test |
-| Browser end-to-end | **Not completed here** | Chromium navigation to 127.0.0.1 blocked by execution environment (`ERR_BLOCKED_BY_ADMINISTRATOR`) |
-| PowerShell parser/runtime/offline test scripts | **Not run** | Requires independent validation on Windows |
+| PowerShell parser/runtime/offline test scripts | **Not run** | Requires Windows; see the sequence below |
 | Live Active Directory / Server Backup / SMTP / Ollama model | **Not run** | Not covered by these checks |
 
-Previous developer release notes report that 77 browser checks passed in a separate Chromium environment; this package's independent preparation **did not reverify** those results.
+The browser test covers every screen, phone and tablet widths, the Administrator and Auditor roles (including
+server-side rejection of Auditor writes), sign-out, and a simulated Ollama server that returns a statement
+citing missing evidence, which the grounding checks remove.
 
 ## Safe verification sequence
 
